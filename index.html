@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do Life Dashboard</title>
+  <!-- Apply saved theme before first paint to avoid flash -->
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('tld_theme');
+        if (saved) {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch(e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Top bar: theme toggle (always visible) -->
+  <header id="top-bar">
+    <button id="theme-toggle" type="button" aria-label="Switch to dark mode">🌙</button>
+  </header>
+
+  <!-- Greeting -->
+  <section id="greeting" aria-label="Greeting">
+    <p id="greeting-text"></p>
+    <div id="name-controls">
+      <form id="name-form" aria-label="Set your name">
+        <input
+          id="name-input"
+          type="text"
+          placeholder="Your name…"
+          aria-label="Your name"
+          autocomplete="off"
+          maxlength="50"
+        />
+        <button type="submit">Save</button>
+        <button type="button" id="name-clear-btn" aria-label="Clear name">✕</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Live Clock -->
+  <section id="clock" aria-label="Live Clock">
+    <time id="clock-time" aria-live="polite"></time>
+    <p id="clock-date"></p>
+  </section>
+
+  <!-- Focus Timer -->
+  <section id="timer" aria-label="Focus Timer">
+    <h2>Focus Timer</h2>
+    <time id="timer-display" aria-live="polite">25:00</time>
+    <p id="timer-notify" role="status" aria-live="polite"></p>
+    <div class="timer-controls">
+      <button id="timer-start" type="button">Start</button>
+      <button id="timer-stop" type="button">Stop</button>
+      <button id="timer-reset" type="button">Reset</button>
+    </div>
+  </section>
+
+  <!-- To-Do List -->
+  <section id="todo" aria-label="To-Do List">
+    <div class="todo-header">
+      <h2>To-Do List</h2>
+      <label for="sort-select" class="sort-label">Sort:</label>
+      <select id="sort-select" aria-label="Sort tasks">
+        <option value="date">Date added</option>
+        <option value="alpha">A → Z</option>
+        <option value="completed-last">Incomplete first</option>
+      </select>
+    </div>
+    <form id="task-form" aria-label="Add task">
+      <input
+        id="task-input"
+        type="text"
+        placeholder="Add a new task…"
+        aria-label="Task description"
+        autocomplete="off"
+      />
+      <button type="submit">Add</button>
+    </form>
+    <p id="task-error" role="alert" aria-live="assertive"></p>
+    <ul id="task-list" aria-label="Task list"></ul>
+  </section>
+
+  <!-- Quick Links -->
+  <section id="quicklinks" aria-label="Quick Links">
+    <h2>Quick Links</h2>
+    <form id="link-form" aria-label="Add quick link">
+      <input
+        id="link-label-input"
+        type="text"
+        placeholder="Label"
+        aria-label="Link label"
+        autocomplete="off"
+      />
+      <input
+        id="link-url-input"
+        type="url"
+        placeholder="https://example.com"
+        aria-label="Link URL"
+        autocomplete="off"
+      />
+      <button type="submit">Add Link</button>
+    </form>
+    <p id="link-error" role="alert" aria-live="assertive"></p>
+    <div id="quicklinks-panel" aria-label="Quick links panel"></div>
+  </section>
+
+  <script defer src="js/app.js"></script>
+</body>
+</html>
